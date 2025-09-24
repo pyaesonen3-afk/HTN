@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="eng">
+    <head>
+        <meta charset="UFT-8">
+        <title>NayPyiTawSan Private High School</title>
+        <meta name="veiwport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body { font-family: Arial, sans-serif;
+            margin: 0; background: #f9fafb; }
+            header, footer { background: #1e293b; color: white; 
+            padding: 1rem; }
+            header h1 { margin: 0; font-size: 1.5rem; }
+            .container { max-width: 1200px; margin: auto; padding: 1rem; }
+            .grid { display: grid; gap: 1rem; }
+            .tow-cols { grid-template-columns: 2fr 1fr; }
+            .card { background: white; 
+            border-radius: 10px; padding: 1rem; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);}
+            h2 { margin-top: 0; }
+            .stats { display: flex; gap: 1rem; }
+            .stat { flex: 1; background: #f1f5f9; border-radius: 8px; padding: .5rem; text-align: center; }
+            .gallery img { width: 100%; border-radius: 8px; margin-bottom: .5rem; }
+            .events li, .announcements li, .staff li, sports li { margin-bottom: .5rem; }
+            .btn { padding: .3rem .6rem; border: none; border-radius: 5px; 
+            cursor: pointer; }
+            .btn-blue { background: #2563eb; color: white; }
+            .btn-green { background: #16a34a; color: white;}
+            form input { padding: .3rem; margin-right: .3rem; }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="container" 
+            style="display: flex; justify-content: space-between; 
+            align-items: center;">
+   <h1>Welcome To NayPyiTawSan Private High School</h1>
+   <div id="login-area">
+        <form id="login-form">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button class="btn btn-blue" type="submit">Login</button>
+        </form>
+   </div>
+   </div>
+   </header>
+
+   <main class="container grid two-cols">
+    <!-- Left column -->
+     <section>
+        <div class="card">
+            <h2>Our Glorious History</h2>
+            <p>Founded in 2017, NayPyiTawSan Private High School has grown from a small neighbourhood school into a thriving community. Our vision is to create curious, compassionate learners.</p>
+        </div>
+        <div class="card">
+            <h2>Upcoming Events</h2>
+            <ul id="events"></ul>
+        </div>
+        <div class="card">
+            <h2>Study Trips</h2>
+            <div class="gallery" id="trips"></div>
+        </div>
+        <div class="card">
+            <h2>Photo Gallery & Video</h2>
+            <div class="gallery" id="photos"></div>
+            <h3>School Video</h3>
+            <iframe width="100%" height="250" src="https://www.youtube.com"allowfullscreen></iframe>
+        </div>
+     </section>
+      <!-- Right column -->
+      <aside>
+        <div class="card">,
+            <h2>Quick Stats</h2>
+            <div class="stats">
+                <div class="stat"><strong id="studentCount">276</strong><br/>Students</div>
+                <div class="stat"><strong id="teacherCount">23</strong><br/>Teachers</div>
+                <div class="stat"><strong>8</strong><br/>Clubs</div>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Announcements</h2>
+            <ul id="announcements"></ul>
+            <div id="announce-form" style="display: none; margin-top: .5rem;">
+                <input id="announceText" placeholder="New announcement">
+                <buttom class="btn btn-blue" onclick="addannouncement()">Post</buttom>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Staff</h2>
+            <ul id="staff"></ul>
+        </div>
+        <div class="card">
+            <h2>Sports</h2>
+            <ul id="sports"></ul>
+        </div>
+      </aside>
+       </main>
+
+      <footer class="container">
+        <p style="text-align: center;">&copy; 2025 NayPyiTawSan Private High School</p>
+      </footer>
+    
+      <script>
+        // --- Dummy Data ---
+        const events = [ 
+            {id:1, title:"Science Fair", 
+                date:"2025-10-12", location:"Auditorium" },
+            {id:2, title:"Sports Day", 
+                date:"2025-1-14", location:"Mainfield" }
+        ];
+        const trips = [
+         {title:"Botanical Gardens",
+            img:"https://placehold.co/400x200?text=Trip+1"
+            },   
+         {title:"Science Museum",
+                img:"https://placehold.co/400x200?text=Trip+2"
+            }
+        ];
+        const photos = [
+            "https://placehold.co/200x150?text=Photo1",
+             "https://placehold.co/200x150?text=Photo2",
+             "https://placehold.co/200x150?text=Photo3"
+        ];
+        const staff = [
+           { name:"U San Myine", role:"Principal"},
+           { name:"U Kyaw Htin", role:"High School Teacher"},
+            { name:"U Aung Zaw Htun", role:"High School Teacher"},
+             { name:"U Win Lwin San", role:"High School Teacher"},
+             { name:"U Zaw Lin", role:"High School Teacher"},
+             { name:"Daw Kyae Mone San", role:"High School Teacher"},
+            { name:"U Phone Myint Thwe", role:"High School Teacher"},
+             { name:"U Arkar Paing", role:"High School Teacher"},
+             { name:"U Nyunt Win", role:"Middle School Teacher"},
+            { name:"U Aung Ko Ko", role:"Middle School Teacher"},
+             { name:"U Khin Maung Than", role:"Middle School Teacher"},
+             { name:"Daw Theint Theint Tun", role:"Middle School Teacher"},
+             { name:"Daw Yin Myoe Su", role:"Middle School Teacher"},
+            { name:"Daw Moe Moe Aye", role:"Middle School Teacher"},
+           { name:"U Soe Ko", role:"Assistant Middle School Teacher"},,,,
+             { name:"Daw Wint Yadanar Htoo", role:"Assistant Middle School Teacher"},
+             { name:"Daw Yi Yi Khine", role:"Assistant Middle School Teacher"},
+             { name:"Daw Pwint That Hlaing", role:"Assistant Middle School Teacher"},
+             { name:"U Shin Thant Htoo", role:"Office Member"},
+             { name:"Daw Win Win Aye", role:"Office Member"},
+             { name:"Daw Shwe Sin Aye", role:"Office Member"},
+            { name:"Daw That Phooe Paing", role:"Office Member"},
+           { name:"Daw Yoon Nadi Hlaing", role:"Office Member"}
+        ];
+        const sports = [
+            {name:"Football", teams:3},
+            {name:"Volleyball", teams:2},
+            {name:"Athletics", teams:1}
+        ]
+        const announcements = [
+            {title:"PT Meeting", body:"Hall 9 am, 30 Sep" },
+            {title:"Holiday", body:"School Closed 5 Oct" }
+        ];
+        // --- Render Functions ---
+        function renderEvents(){
+            const 
+            ul=document.getElementById("events");
+            ul.innerHTML="";
+            events.forEach(ev=>{
+                const li=document.createElement("li");
+                li.innerHTML=`<strong>${ev.title}</strong> (${ev.date}, ${ev.location})
+                   <button class="btn btn-blue" onclick="toggleRSVP(this)">RSVP</button>`;
+                    ul.appendChild(li);
+            });
+        }
+        function toggleRSVP(btn){
+            btn.classList.toggle("btn-green");
+            btn.textContent =
+             btn.textContent==="RSVP" ? "Going" : "RSVP";
+        }
+        function renderTrips() {
+            const 
+            div=document.getElementById("trips");
+        div.innerHTML="";
+    trips.forEach(trip=>{
+        div.innerHTML+=`<div><img src=\"${trip.img}\" alt=\"${trip.title}\"><p>${trip.title}</p></div>`;
+            });
+         }
+         function renderPhotos() {
+            const 
+            div=document.getElementById("photos");
+            div.innerHTML="";
+            photos.forEach(p=>{ 
+                div.innerHTML+=`<img src=\"${p}\">`;
+            });
+         }
+          function renderStaff() {
+            const 
+            ul=document.getElementById("staff");
+            ul.innerHTML="";
+            staff.forEach(s=>{ 
+                ul.innerHTML+=`<li>${s.name} - <em>${s.role}</em></li>`;
+            });
+         }
+          function renderSports() {
+            const 
+            ul=document.getElementById("sports");
+            ul.innerHTML="";
+            sports.forEach(sp=>{ 
+                ul.innerHTML+=`<li>${sp.name} (${sp.teams} teams)</li>`;
+            });
+         }
+          function renderAnnouncements() {
+            const 
+            ul=document.getElementById("announcements");
+            ul.innerHTML="";
+            announcements.forEach(a=>{ 
+                ul.innerHTML+=`<li><strong>${a.title}</strong>: ${a.body}</li>`;
+            });
+         }
+
+        function addAnnouncement() {
+            const 
+            txt=document.getElementById("announceText");
+            if (txt.value.trim()) {
+                announcements.unshift({title:"New", body: txt.value});
+                renderAnnouncements();
+                txt.value="";}
+         }
+          // --- Login Mock ---
+          document.getElementById("login-form").addEventListener("submit", e=>{ 
+             e.preventDefault();
+             const
+             email=document.getElementById("email").value;
+
+             document.getElementById("login-area").innerHTML= 
+                `<span>Hello,
+                    ${email.split('@') [0]}</span>
+                    <button class='btn btn-blue' 
+                    onclick='logout()'>Logout</button>`;
+            document.getElementById("announce-form").Style.display="block";        
+          });
+          function logout(){
+            widow.location.reload();
+          }
+          // Init 
+          renderEvents(); renderTrips();
+          renderPhotos();
+          renderStaff(); renderSports();
+          renderAnnouncements();
+         </script>
+    </body>
+</html>
